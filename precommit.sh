@@ -49,6 +49,11 @@ for file in $(git diff --cached --name-only --diff-filter=ACM); do
     fi
 done
 
+if printf "%s\n" "$ADDED_LINES" | grep -qE 'BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY'; then
+    printf "%b\n" "${RED} Private key block detected${CLEAR}"
+    FAILED=1
+fi
+
 if [ "$FAILED" -eq 1 ]; then
     exit 1
 fi
